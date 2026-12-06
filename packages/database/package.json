@@ -4,7 +4,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsc -b",
+    "build": "prisma generate && tsc -b --force",
     "typecheck": "tsc --noEmit",
     "clean": "rimraf dist",
     "db:generate": "prisma generate",

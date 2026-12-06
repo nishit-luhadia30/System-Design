@@ -160,8 +160,12 @@ curl http://localhost:3006/health       # SMS Worker
 
 ## 🧪 Testing & Verification
 
+Tests use an in-memory Prisma mock, so running the test suite does not require
+PostgreSQL. The application still uses PostgreSQL at runtime; configure
+`DATABASE_URL` when running the services.
+
 ```bash
-# Run unit & integration tests across all packages (Vitest)
+# Run unit and mocked-database tests across all packages (Vitest)
 pnpm test
 
 # Run TypeScript strict typecheck across all 12 packages
