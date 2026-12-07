@@ -23,7 +23,7 @@ describe('TwilioSmsProvider & SMS Factory', () => {
     it('returns TwilioSmsProvider when SMS_PROVIDER=twilio with valid credentials', () => {
       const twilioConfig = {
         SMS_PROVIDER: 'twilio',
-        TWILIO_ACCOUNT_SID: 'test_account_sid',
+        TWILIO_ACCOUNT_SID: 'AC' + '1'.repeat(32),
         TWILIO_AUTH_TOKEN: 'test-auth-token',
         TWILIO_FROM_NUMBER: '+15551234567',
       } as unknown as EnvConfig;
