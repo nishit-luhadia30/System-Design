@@ -5,6 +5,7 @@ dist
 build
 .git
 .turbo
+*.tsbuildinfo
 *.log
 .env
 .env.local

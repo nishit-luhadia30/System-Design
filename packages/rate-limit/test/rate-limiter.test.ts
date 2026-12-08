@@ -3,10 +3,14 @@ import { Redis } from 'ioredis';
 import { TokenBucketLimiter } from '../src/token-bucket.js';
 import { NotificationQuotaLimiter } from '../src/notification-quota.js';
 import { disconnectRateLimitRedis } from '../src/redis-client.js';
+import { createMockRedis } from './mock-redis.js';
 
 describe('TokenBucketLimiter & NotificationQuotaLimiter', () => {
+  const useRealRedis = process.env.USE_REAL_REDIS === 'true';
   const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
-  const testRedis = new Redis(redisUrl, { maxRetriesPerRequest: 1 });
+  const testRedis = useRealRedis
+    ? new Redis(redisUrl, { maxRetriesPerRequest: 1 })
+    : createMockRedis();
   const tokenLimiter = new TokenBucketLimiter(testRedis);
   const quotaLimiter = new NotificationQuotaLimiter(testRedis);
 

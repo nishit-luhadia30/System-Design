@@ -19,6 +19,7 @@ RUN pnpm --filter @notifyx/config build
 RUN pnpm --filter @notifyx/logger build
 RUN pnpm --filter @notifyx/metrics build
 RUN pnpm --filter @notifyx/database build
+RUN pnpm --filter @notifyx/rate-limit build
 RUN pnpm --filter @notifyx/api build
 
 FROM base AS runner

@@ -9,6 +9,12 @@ RUN apk update && apk add --no-cache libc6-compat
 COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @notifyx/database db:generate
+RUN pnpm --filter @notifyx/shared build
+RUN pnpm --filter @notifyx/config build
+RUN pnpm --filter @notifyx/logger build
+RUN pnpm --filter @notifyx/metrics build
+RUN pnpm --filter @notifyx/database build
+RUN pnpm --filter @notifyx/kafka build
 RUN pnpm --filter @notifyx/push-worker build
 
 FROM base AS runner
